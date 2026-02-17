@@ -1,0 +1,55 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;700&display=swap');
+
+:root{
+  --blue:#1f54c0;
+  --green:#49d245;
+  --ink:#0b1220;
+  --card:#ffffff;
+}
+
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family:'Nunito', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--ink);
+  background: radial-gradient(circle at 10% 10%, #2a6ff0 0, #1e4bb8 70%) fixed;
+  background-image:
+    radial-gradient(#274b92 1.2px, transparent 1.2px),
+    radial-gradient(#274b92 1.2px, transparent 1.2px);
+  background-size:26px 26px, 26px 26px;
+  background-position:0 0, 13px 13px;
+}
+
+.container{ max-width: 980px; margin: 28px auto; padding: 0 16px; }
+
+.card{
+  background:var(--card);
+  border-radius:22px;
+  box-shadow: 0 14px 30px rgba(0,0,0,.12), 0 4px 4px rgba(0,0,0,.08);
+  padding:24px;
+}
+
+.btn{
+  display:inline-block; background:var(--green); color:#063a08; font-weight:800;
+  border:none; padding:12px 18px; border-radius:16px; cursor:pointer;
+  box-shadow: 0 6px 0 #1c9b1b; transition: transform .05s ease;
+  text-decoration:none;
+}
+.btn:active{ transform: translateY(3px); box-shadow: 0 3px 0 #1c9b1b; }
+
+.title{
+  font-family:'Baloo 2', cursive; text-align:center; font-size:62px; color:#ffea00; text-shadow:3px 3px 0 #000;
+}
+.title span{ color:#7cff6b; }
+
+.label{ font-weight:700; display:block; margin:8px 0; }
+.input, .area, .select{
+  width:100%; background:#f7fafc; border:2px dashed #bcd; border-radius:16px; padding:12px; outline:none;
+}
+.row{ display:flex; gap:12px; align-items:center; }
+.flash{ background:#ffe7a7; border-left:6px solid #ffb703; padding:12px; border-radius:12px; margin:12px 0; }
+.topbar{ display:flex; justify-content:space-between; color:#fff; font-weight:800; margin:12px 0; }
+.option{
+  background:#f6f9ff; border:3px solid #bdd3ff; border-radius:16px; padding:14px; text-align:left; font-weight:700; cursor:pointer;
+}
+.option:hover{ border-color:#6aa7ff; transform: translateY(-1px); }
