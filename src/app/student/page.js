@@ -1,13 +1,16 @@
 'use client';
 import { useState } from 'react';
 
+const API = process.env.NEXT_PUBLIC_API_BASE;
+
+if (!API) {
+  console.error("❌ NEXT_PUBLIC_API_BASE is not defined");
+}
+
 export default function StudentPage() {
   const [quizId, setQuizId] = useState('');
   const [studentName, setStudentName] = useState('');
   const [error, setError] = useState('');
-
-  const API_URL =
-    process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
 
   async function handleJoin() {
     setError('');
@@ -19,22 +22,19 @@ export default function StudentPage() {
 
     try {
       const res = await fetch(
-        `${API_URL}/api/quiz/${quizId}/join`,
+        `${API}/api/quiz/${quizId}/join`,
         {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
+          headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ name: studentName }),
         }
       );
 
-      if (!res.ok) {
-        const text = await res.text();
-        throw new Error(text);
-      }
+      const data = await res.json().catch(() => ({}));
 
-      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to join quiz');
+      }
 
       localStorage.setItem(
         'qq_user',

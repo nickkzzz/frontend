@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 
-const API = process.env.NEXT_PUBLIC_API_BASE || "http://127.0.0.1:5000";
+const API = process.env.NEXT_PUBLIC_API_BASE;
 
 export default function QuizAdminPage() {
   const { id: quizId } = useParams();

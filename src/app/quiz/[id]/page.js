@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import Timer from '../../../components/Timer';
 
-const API = process.env.NEXT_PUBLIC_API_BASE || "http://localhost:5000";
+const API = process.env.NEXT_PUBLIC_API_BASE;
 
 export default function QuizPlayPage() {
   const params = useParams();
